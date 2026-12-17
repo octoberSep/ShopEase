@@ -26,7 +26,7 @@ export function Icon({ name, size = 18 }) {
 export function ProductImage({ slug, alt = '', className = '' }) {
   return (
     <div className={`img ${className}`}>
-      <img src={`/images/${slug}.jpeg`} alt={alt} loading="lazy"
+      <img src={`${import.meta.env.BASE_URL}images/${slug}.jpeg`} alt={alt} loading="lazy"
         onError={(e) => { e.currentTarget.style.display = 'none'; }} />
     </div>
   );
@@ -217,7 +217,7 @@ export function AuthSplit({ mode, children }) {
       <div className="art-img">
         <div className="img">
         <img
-          src={mode === 'login' ? '/images/login.jpeg' : '/images/signup.jpeg'}
+          src={mode === 'login' ? '${import.meta.env.BASE_URL}images/login.jpeg' : '${import.meta.env.BASE_URL}images/signup.jpeg'}
           alt="ShopEase Lifestyle"/></div>
         <Link to="/" className="logo light"><span className="logo-mark inv">S</span>ShopEase</Link>
         <div className="art-img"><div className="img" /></div>

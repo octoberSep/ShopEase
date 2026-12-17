@@ -18,7 +18,7 @@ export function About() {
         </div>
         <div className="img" style={{ aspectRatio: '4/3', borderRadius: 12, overflow: 'hidden' }}>
           <img
-             src="/images/aboutus.jpeg"
+             src={'${import.meta.env.BASE_URL}images/aboutus.jpeg'}
              alt="ShopEase Thoughtful everyday objects"
              style={{ width: '100', height: '100', objectFit: 'cover' }}
              />
