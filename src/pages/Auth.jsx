@@ -47,7 +47,7 @@ export function Login() {
         </div>
         <button className="btn-dark block" type="submit">Sign In</button>
       </form>
-      <p className="foot">Don't have an account? <Link to="/signup">Create Account</Link></p>
+      <p className="foot">Don't have an account? <Link to="/signup"> Account</Link></p>
     </div>
   );
 }
