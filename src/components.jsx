@@ -217,7 +217,7 @@ export function AuthSplit({ mode, children }) {
       <div className="art-img">
         <div className="img">
         <img
-          src={mode === 'login' ? '${import.meta.env.BASE_URL}images/login.jpeg' : '${import.meta.env.BASE_URL}images/signup.jpeg'}
+          src={mode === 'login' ? `${import.meta.env.BASE_URL}images/login.jpeg` : `${import.meta.env.BASE_URL}images/signup.jpeg`}
           alt="ShopEase Lifestyle"/></div>
         <Link to="/" className="logo light"><span className="logo-mark inv">S</span>ShopEase</Link>
         <div className="art-img"><div className="img" /></div>

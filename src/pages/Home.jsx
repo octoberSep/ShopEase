@@ -26,7 +26,7 @@ export default function Home() {
             </div>
           </div>
           <div className="img" style={{ aspectRatio: '4/3', borderRadius: 12 }}>
-          <img src={'${import.meta.env.BASE_URL}images/hero.jpeg'} alt="ShopEase Collection"/></div>
+          <img src={`${import.meta.env.BASE_URL}images/hero.jpeg`} alt="ShopEase Collection"/></div>
         </div>
       </section>
 
@@ -61,7 +61,7 @@ export default function Home() {
             </div>
           </div>
           <img
-          src={'${import.meta.env.BASE_URL}images/complimentary-banner.jpeg'}
+          src={`${import.meta.env.BASE_URL}images/complimentary-banner.jpeg`}
           style={{ 
            minHeight:180,
            height:500,
