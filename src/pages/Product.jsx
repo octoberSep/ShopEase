@@ -24,7 +24,7 @@ export default function Product() {
   const pct = p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
   const onAdd = () => { addToCart(p.id, qty); setAdded(true); setTimeout(() => setAdded(false), 1400); };
   const checkPostal = () => setPostalMsg(/^\d{5}$/.test(postal) ? 'Delivery available to this area in 3–5 business days.' : 'Please enter a valid 5-digit postal code.');
-  const thumbs = [0, 1, 2, 3];
+  const thumbs = [];
 
   return (
     <section className="wrap" style={{ paddingTop: 0 }}>

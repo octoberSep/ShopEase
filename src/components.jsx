@@ -22,18 +22,28 @@ export function Icon({ name, size = 18 }) {
     </svg>
   );
 }
+export function ProductImage({ image, slug, alt }) {
+const imageUrl = image
+  ? image.startsWith("http")
+   ? image
+   : `http://127.0.0.1:8000${image}`
+: `${import.meta.env.BASE_URL}images/${slug}.jpeg`;
 
-export function ProductImage({ slug, alt = '', className = '' }) {
+return (
+<img
+  src={imageUrl}
+  alt={alt || slug}
+  className="product-image"
+/>
+);
+} 
+export function Stars({ value = 0 }) {
+  const rating = Math.round((parseFloat(value) || 0) * 10) / 10;
   return (
-    <div className={`img ${className}`}>
-      <img src={`${import.meta.env.BASE_URL}images/${slug}.jpeg`} alt={alt} loading="lazy"
-        onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-    </div>
+  <span className="stars">
+    ★ {rating.toFixed(1)}
+    </span>
   );
-}
-
-export function Stars({ value }) {
-  return <span className="stars">★ {value.toFixed(1)}</span>;
 }
 
 export function Breadcrumb({ items }) {
@@ -59,7 +69,7 @@ export function ProductCard({ p }) {
   return (
     <article className="card product">
       <Link to={`/product/${p.id}`} className="card-img">
-        <ProductImage slug={p.slug} alt={p.name} />
+        <ProductImage image={p.image} slug={p.slug} alt={p.name} />
         {pct > 0 && <span className="tag">-{pct}%</span>}
         {p.isNew && <span className="tag">New</span>}
       </Link>
@@ -67,7 +77,7 @@ export function ProductCard({ p }) {
         <Icon name="heart" size={16} />
       </button>
       <div className="card-body">
-        <div className="meta"><span>{p.cat}</span><Stars value={p.rating} /></div>
+        <div className="meta"><span>{p.category || p.cat}</span><Stars value={p.rating} /></div>
         <Link to={`/product/${p.id}`} className="title">{p.name}</Link>
         <div className="price">{money(p.price)} {p.was && <s>{money(p.was)}</s>}</div>
         <div className="row-btns">
@@ -214,14 +224,16 @@ export function AuthSplit({ mode, children }) {
     : ['Join a calmer way to shop.', 'Create an account for personalized wishlists, faster checkout, and live order tracking.'];
   return (
     <div className="auth-split">
-      <div className="art-img">
-        <div className="img">
-        <img
-          src={mode === 'login' ? `${import.meta.env.BASE_URL}images/login.jpeg` : `${import.meta.env.BASE_URL}images/signup.jpeg`}
-          alt="ShopEase Lifestyle"/></div>
+      <div className="auth-art">
         <Link to="/" className="logo light"><span className="logo-mark inv">S</span>ShopEase</Link>
-        <div className="art-img"><div className="img" /></div>
-        <h2>{copy[0]}</h2>
+        <div className="art-img">
+          <img
+            src={`${import.meta.env.BASE_URL}images/${mode === 'login' ? 'login.jpeg' : 'signup.jpeg'}`}
+            alt="ShopEase"
+            style={{ width: '100%', height: '100%', objectFit: 'cover'}}
+             />
+             </div>
+             <h2>{copy[0]}</h2>
         <p>{copy[1]}</p>
       </div>
       <div className="auth-form">{children}</div>

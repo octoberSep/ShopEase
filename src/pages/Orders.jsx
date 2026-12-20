@@ -10,7 +10,7 @@ const lineItems = (items) => items.map((i) => ({ ...i, p: products.find((p) => p
 
 export function Confirmation() {
   const { lastOrder } = useShop();
-  const o = lastOrder || { ...orders[0], address: '418 Jackson Street, Suite 3B, San Francisco, CA 94111', email: 'clara@example.com', delivery: 'standard', eta: 'December 19 – December 21, 2026' };
+  const o = lastOrder || { ...orders[0], address: '418 cool Street, Suite 3B, Bangalore, KA 94111', email: 'Ian01@gmail.com', delivery: 'standard', eta: 'December 19 – December 21, 2026' };
   const first = (o.customer || 'Clara').split(' ')[0];
   return (
     <section className="wrap">
@@ -42,50 +42,155 @@ export function Confirmation() {
     </section>
   );
 }
-
 export function Track() {
-  const { lastOrder } = useShop();
   const [params] = useSearchParams();
-  const [num, setNum] = useState(params.get('order') || 'SE-20489');
-  const [email, setEmail] = useState('clara@example.com');
-  const [found, setFound] = useState(() => findOrder(params.get('order') || 'SE-20489'));
+
+  const [num, setNum] = useState(params.get('order') || '');
+  const [email, setEmail] = useState('');
+  const [found, setFound] = useState(null);
   const [err, setErr] = useState('');
-  function findOrder(n) {
-    const all = [...(lastOrder ? [lastOrder] : []), ...orders];
-    return all.find((o) => o.id.toLowerCase() === n.trim().toLowerCase()) || null;
-  }
-  const track = (e) => {
+  const [loading, setLoading] = useState(false);
+
+  const track = async (e) => {
     e.preventDefault();
-    const o = findOrder(num);
-    setErr(o ? '' : 'No order found with that number.');
-    setFound(o);
+
+    if (!num.trim() || !email.trim()) {
+      setErr('Please enter your order number and email address.');
+      setFound(null);
+      return;
+    }
+
+    setLoading(true);
+    setErr('');
+    setFound(null);
+
+    try {
+      const url = `http://127.0.0.1:8000/api/track-order/?order_number=${encodeURIComponent(num.trim())}&email=${encodeURIComponent(email.trim())}`;
+
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Order not found.');
+      }
+
+      setFound({
+        id: data.order_number,
+        status: data.status,
+        email: data.email,
+        customer: data.customer,
+        total: Number(data.total),
+        date: new Date(data.created_at).toLocaleDateString('en-IN'),
+        eta: 'To be confirmed',
+        items: data.items,
+      });
+
+    } catch (error) {
+      setErr(error.message || 'Unable to track your order.');
+    } finally {
+      setLoading(false);
+    }
   };
+
   const idx = found ? stageIndex(found.status) : -1;
+
   return (
     <section className="wrap">
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Order Tracking' }]} />
+
       <div className="page-head" style={{ marginTop: 16, borderBottom: 0 }}>
-        <h1>Track Your Order</h1><p>Enter your order number to view live shipment milestones.</p>
+        <h1>Track Your Order</h1>
+        <p>Enter your order number to view your order status.</p>
       </div>
-      <form className="card" style={{ padding: 22, display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: 16, alignItems: 'end' }} onSubmit={track}>
-        <div className="field" style={{ margin: 0 }}><label>Order Number</label><input value={num} onChange={(e) => setNum(e.target.value)} /></div>
-        <div className="field" style={{ margin: 0 }}><label>Email Address</label><input value={email} onChange={(e) => setEmail(e.target.value)} /></div>
-        <button className="btn-dark" type="submit" style={{ width: 140 }}>Track</button>
+
+      <form
+        className="card"
+        style={{
+          padding: 22,
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr auto',
+          gap: 16,
+          alignItems: 'end'
+        }}
+        onSubmit={track}
+      >
+        <div className="field" style={{ margin: 0 }}>
+          <label>Order Number</label>
+          <input
+            value={num}
+            onChange={(e) => setNum(e.target.value)}
+            placeholder="Example: SE-XXXXXXXXXX"
+          />
+        </div>
+
+        <div className="field" style={{ margin: 0 }}>
+          <label>Email Address</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your checkout email"
+          />
+        </div>
+
+        <button
+          className="btn-dark"
+          type="submit"
+          disabled={loading}
+          style={{ width: 140 }}
+        >
+          {loading ? 'Searching...' : 'Track'}
+        </button>
       </form>
-      {err && <div className="notice bad" style={{ marginTop: 16 }}>{err}</div>}
+
+      {err && (
+        <div className="notice bad" style={{ marginTop: 16 }}>
+          {err}
+        </div>
+      )}
+
       {found && (
         <div className="card" style={{ padding: 30, marginTop: 20 }}>
           <div className="sec-head">
-            <div><span className="status">{found.status}</span>
-              <h2 style={{ marginTop: 12 }}>Order #{found.id}</h2>
-              <span className="muted small">Carrier: UPS Express · Tracking: 1Z999AA10123456784</span></div>
-            <div style={{ textAlign: 'right' }}><span className="muted small">Estimated Arrival</span><br /><b style={{ fontSize: 20 }}>{found.eta}</b></div>
+            <div>
+              <span className="status">{found.status}</span>
+              <h2 style={{ marginTop: 12 }}>
+                Order #{found.id}
+              </h2>
+              <span className="muted small">
+                Customer: {found.customer}
+              </span>
+            </div>
+
+            <div style={{ textAlign: 'right' }}>
+              <span className="muted small">Estimated Arrival</span>
+              <br />
+              <b style={{ fontSize: 20 }}>{found.eta}</b>
+            </div>
           </div>
+
           <div className="tracker">
             {STAGES.map((s, i) => (
-              <div key={s} className={i <= idx ? (i === idx && i < 3 ? 'now' : 'done') : ''}>
-                <b>{i <= idx && i !== 2 ? <Icon name="check" size={14} /> : null} {s}</b>
-                <span>{i <= idx ? found.date : `Expected ${found.eta}`}</span>
+              <div
+                key={s}
+                className={
+                  i <= idx
+                    ? (i === idx && i < 3 ? 'now' : 'done')
+                    : ''
+                }
+              >
+                <b>
+                  {i <= idx && i !== 2
+                    ? <Icon name="check" size={14} />
+                    : null}
+                  {' '}{s}
+                </b>
+
+                <span>
+                  {i <= idx
+                    ? found.date
+                    : 'Awaiting update'}
+                </span>
               </div>
             ))}
           </div>
@@ -94,7 +199,6 @@ export function Track() {
     </section>
   );
 }
-
 export function Account() {
   const { user, logout, updateUser, lastOrder } = useShop();
   const [tab, setTab] = useState('orders');

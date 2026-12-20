@@ -23,12 +23,15 @@ export const products = [
 ];
 
 export const orders = [
-  { id: 'SE-20489', date: 'Dec 15, 2026', status: 'In Transit', total: 591.33, eta: 'Dec 19, 2026', customer: 'Clara Bennett', items: [{ id: '1', qty: 1 }, { id: '4', qty: 2 }] },
-  { id: 'SE-20488', date: 'Dec 14, 2026', status: 'Delivered', total: 210, eta: 'Dec 16, 2026', customer: 'Daniel Takahashi', items: [{ id: '3', qty: 1 }] },
-  { id: 'SE-20487', date: 'Dec 13, 2026', status: 'Processing', total: 420, eta: 'Dec 20, 2026', customer: 'Nadia Al-Mansoor', items: [{ id: '9', qty: 1 }] },
-  { id: 'SE-19842', date: 'Nov 04, 2026', status: 'Delivered', total: 210, eta: 'Nov 08, 2026', customer: 'Clara Bennett', items: [{ id: '3', qty: 1 }] },
+  { id: 'SE-20489', date: 'Dec 15, 2026', status: 'In Transit', total: 591.33, eta: 'Dec 19, 2026', customer: 'Winter Ian', items: [{ id: '1', qty: 1 }, { id: '4', qty: 2 }] },
+  { id: 'SE-20488', date: 'Dec 14, 2026', status: 'Delivered', total: 210, eta: 'Dec 16, 2026', customer: 'Kimchi', items: [{ id: '3', qty: 1 }] },
+  { id: 'SE-20487', date: 'Dec 13, 2026', status: 'Processing', total: 420, eta: 'Dec 20, 2026', customer: 'Justin', items: [{ id: '9', qty: 1 }] },
+  { id: 'SE-19842', date: 'Nov 04, 2026', status: 'Delivered', total: 210, eta: 'Nov 08, 2026', customer: 'Winter Ian', items: [{ id: '3', qty: 1 }] },
 ];
 
 export const TAX_RATE = 0.085;
 export const EXPRESS_FEE = 18;
-export const money = (n) => `$${n.toFixed(2)}`;
+export const money = (n) => {
+  const amount = Number(n ?? 0);
+  return `₹${(Number.isFinite(amount) ? amount : 0).toFixed(2)}`;
+};

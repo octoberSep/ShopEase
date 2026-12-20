@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { products, orders, categories, money } from '../data.js';
+import { getProducts } from '../api.js';
 
 const statusClass = (s) => ({ Delivered: 'ok', 'In Transit': 'dark', Processing: '' }[s] ?? '');
 
@@ -8,10 +9,10 @@ export function Dashboard() {
   const low = products.filter((p) => p.stock <= 6);
   return (
     <>
-      <div className="admin-top"><h2>Administration Overview</h2><span className="small">Admin: <b>Elena Vance</b> <span className="status" style={{ marginLeft: 8 }}>EV</span></span></div>
+      <div className="admin-top"><h2>Administration Overview</h2><span className="small">Admin: <b>Charanya Velayudhan</b> <span className="status" style={{ marginLeft: 8 }}>CV</span></span></div>
       <div className="admin-body">
         <div className="kpis">
-          {[['Monthly Revenue', '$84,920', '+14.2% vs last month'], ['Active Orders', '142', '28 awaiting dispatch'], ['Total Customers', '3,840', '+196 new this month'], ['Low Stock Alerts', String(low.length), 'Requires restock review']].map(([l, v, s]) => (
+          {[['Monthly Revenue', '₹84,920', '+14.2% vs last month'], ['Active Orders', '142', '28 awaiting dispatch'], ['Total Customers', '3,840', '+196 new this month'], ['Low Stock Alerts', String(low.length), 'Requires restock review']].map(([l, v, s]) => (
             <div key={l} className="card kpi"><small>{l}</small><strong>{v}</strong><span className="small muted">{s}</span></div>
           ))}
         </div>
@@ -44,6 +45,24 @@ export function Catalog() {
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') || 'products';
   const [list, setList] = useState(products);
+  useEffect(() => {
+getProducts()
+.then((data) => {
+console.log("Admin API products:", data);
+
+const backendProducts = data.map((p) => ({
+...p,
+price: Number(p.price),
+cat: p.category || p.cat || "",
+stock: Number(p.stock ?? 0),
+}));
+
+setList(backendProducts);
+})
+.catch((error) => {
+console.error("Admin products loading error:", error);
+});
+}, []);
   const [modal, setModal] = useState(false);
   const [form, setForm] = useState({ name: '', cat: categories[0].name, price: '', stock: '' });
   const [msg, setMsg] = useState('');

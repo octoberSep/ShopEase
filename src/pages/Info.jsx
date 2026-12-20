@@ -16,12 +16,12 @@ export function About() {
           <h1>Thoughtful Objects for Everyday Rituals</h1>
           <p className="muted" style={{ fontSize: 17 }}>Founded in 2021, ShopEase brings together independent ateliers, sustainable material makers, and contemporary designers under one calm, curated storefront.</p>
         </div>
-        <div className="img" style={{ aspectRatio: '4/3', borderRadius: 12, overflow: 'hidden' }}>
-          <img
-             src={'${import.meta.env.BASE_URL}images/aboutus.jpeg'}
-             alt="ShopEase Thoughtful everyday objects"
-             style={{ width: '100', height: '100', objectFit: 'cover' }}
-             />
+        <div className="img" style={{ aspectRatio: '4/3', borderRadius: 12 }}>
+        <img 
+          src={`${import.meta.env.BASE_URL}images/aboutus.jpeg`}
+          alt="About ShopEase"
+          style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 12 }}
+          />
           </div>
       </div></section>
       <section className="sand"><div className="wrap">
@@ -64,8 +64,8 @@ export function Contact() {
         <form className="card" onSubmit={submit} noValidate>
           {done && <div className="notice">Thanks, {f.name || 'friend'}. Our concierge will reply within one business day.</div>}
           <div className="form-row">
-            <div className="field"><label>Your Name</label><input value={f.name} placeholder="Clara Bennett" onChange={(e) => setF({ ...f, name: e.target.value })} />{err.name && <div className="err">{err.name}</div>}</div>
-            <div className="field"><label>Email Address</label><input value={f.email} placeholder="clara@example.com" onChange={(e) => setF({ ...f, email: e.target.value })} />{err.email && <div className="err">{err.email}</div>}</div>
+            <div className="field"><label>Your Name</label><input value={f.name} placeholder="Winter Ian" onChange={(e) => setF({ ...f, name: e.target.value })} />{err.name && <div className="err">{err.name}</div>}</div>
+            <div className="field"><label>Email Address</label><input value={f.email} placeholder="Ian01@example.com" onChange={(e) => setF({ ...f, email: e.target.value })} />{err.email && <div className="err">{err.email}</div>}</div>
             <div className="field"><label>Topic</label>
               <select className="sel" value={f.topic} onChange={(e) => setF({ ...f, topic: e.target.value })}>
                 <option>Order &amp; Shipping Inquiry</option><option>Sizing &amp; Fit</option><option>Returns</option><option>Bespoke Gifting</option></select></div>
@@ -75,11 +75,11 @@ export function Contact() {
           <button className="btn-dark" type="submit">Send Message</button>
         </form>
         <aside className="card">
-          <h3>CHARANYA VELAYUDHAN </h3>
-          <p className="muted">7th Avenue<br />Kiwi, SL 94111</p>
+          <h3>Kiwi Flagship</h3>
+          <p className="muted">418 KiwiNagar<br />Bangalore, KA 94111</p>
           <hr style={{ border: 0, borderTop: '1px solid var(--line)' }} />
           <div className="info-row">october.charanya@gmail.com</div>
-          <div className="info-row">+1 (415) 555-0148</div>
+          <div className="info-row">+91 (415) 555-0148</div>
           <div className="info-row">Mon–Sat: 10:00 AM – 7:00 PM PST</div>
         </aside>
       </div>

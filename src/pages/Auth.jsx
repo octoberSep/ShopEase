@@ -47,7 +47,7 @@ export function Login() {
         </div>
         <button className="btn-dark block" type="submit">Sign In</button>
       </form>
-      <p className="foot">Don't have an account? <Link to="/signup"> Account</Link></p>
+      <p className="foot">Don't have an account? <Link to="/signup">Create Account</Link></p>
     </div>
   );
 }
@@ -76,8 +76,8 @@ export function SignUp() {
       <h1>Create Your Account</h1>
       <p className="sub">Register in moments to unlock member privileges.</p>
       <form onSubmit={submit} noValidate>
-        <Field label="Full Name" error={err.name}><input placeholder="Clara Bennett" value={f.name} onChange={set('name')} /></Field>
-        <Field label="Email Address" error={err.email}><input placeholder="clara@example.com" value={f.email} onChange={set('email')} /></Field>
+        <Field label="Full Name" error={err.name}><input placeholder="Winter Ian" value={f.name} onChange={set('name')} /></Field>
+        <Field label="Email Address" error={err.email}><input placeholder="Ian01@example.com" value={f.email} onChange={set('email')} /></Field>
         <Field label="Password" error={err.password}><input type="password" placeholder="Minimum 8 characters" value={f.password} onChange={set('password')} /></Field>
         <Field label="Confirm Password" error={err.confirm}><input type="password" placeholder="Re-enter your password" value={f.confirm} onChange={set('confirm')} /></Field>
         <label className="small" style={{ display: 'flex', gap: 8, marginBottom: 6 }}>

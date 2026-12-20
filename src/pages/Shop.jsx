@@ -1,8 +1,30 @@
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ProductCard } from '../components.jsx';
-import { products, categories } from '../data.js';
+import { categories, products as localProducts } from '../data.js';
+import { getProducts } from '../api.js';
 
 export default function Shop() {
+  const [products, setProducts] = useState(localProducts);
+  useEffect(() => {
+getProducts()
+.then((data) => {
+console.log("API products:", data);
+
+const backendProducts = data.map((p) => ({
+...p,
+price: Number(p.price),
+category: p.category || p.cat || "",
+cat: p.category || p.cat || "",
+stock: Number(p.stock || 0),
+}));
+
+setProducts([...localProducts, ...backendProducts]);
+})
+.catch((error) => {
+console.error("Products loading error:", error);
+});
+}, []);
   const [params, setParams] = useSearchParams();
   const category = params.get('category') || '';
   const q = params.get('q') || '';
@@ -15,12 +37,18 @@ export default function Shop() {
     if (value) next.set(key, value); else next.delete(key);
     setParams(next);
   };
+  let list = products.filter((p) => {
+const productCategory = (p.category || p.cat || "")
+.trim()
+.toLowerCase();
 
-  let list = products.filter((p) =>
-    (!category || p.cat === category) &&
-    (!q || p.name.toLowerCase().includes(q.toLowerCase())) &&
-    (!inStock || p.stock > 0) &&
-    p.price <= max);
+return (
+(!category || productCategory === category.trim().toLowerCase()) &&
+(!q || p.name.toLowerCase().includes(q.toLowerCase())) &&
+(!inStock || p.stock > 0) &&
+p.price <= max
+);
+});
   if (sort === 'low') list = [...list].sort((a, b) => a.price - b.price);
   if (sort === 'high') list = [...list].sort((a, b) => b.price - a.price);
   if (sort === 'rated') list = [...list].sort((a, b) => b.rating - a.rating);

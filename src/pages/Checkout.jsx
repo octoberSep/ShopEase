@@ -24,24 +24,76 @@ export default function Checkout() {
   const t = totals(subtotal, promo, f.delivery === 'express');
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
-  const submit = (e) => {
-    e.preventDefault();
-    const er = {};
-    const req = ['email', 'phone', 'first', 'last', 'street', 'city', 'zip', 'card', 'expiry', 'cvc'];
-    req.forEach((k) => { if (!f[k].trim()) er[k] = 'Required'; });
-    if (f.email && !/\S+@\S+\.\S+/.test(f.email)) er.email = 'Invalid email';
-    if (f.card && f.card.replace(/\s/g, '').length < 12) er.card = 'Enter a valid card number';
-    setErr(er);
-    if (Object.keys(er).length) return;
+  const submit = async (e) => {
+  e.preventDefault();
+
+  const er = {};
+  const req = ['email', 'phone', 'first', 'last', 'street', 'city', 'zip', 'card', 'expiry', 'cvc'];
+
+  req.forEach((k) => {
+    if (!f[k].trim()) er[k] = 'Required';
+  });
+
+  if (f.email && !/\S+@\S+\.\S+/.test(f.email)) {
+    er.email = 'Invalid email';
+  }
+
+  if (f.card && f.card.replace(/\s/g, '').length < 12) {
+    er.card = 'Enter a valid card number';
+  }
+
+  setErr(er);
+  if (Object.keys(er).length) return;
+   try {
+    const customerName = `${f.first} ${f.last}`;
+
+    const response = await fetch('http://127.0.0.1:8000/api/orders/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        customer: customerName,
+        email: f.email,
+        total: Number(t.total).toFixed(2),
+        status: 'Processing',
+        items: items.map((i) => ({
+          id: i.id,
+          qty: i.qty,
+        })),
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error('Unable to create your order. Please try again.');
+    }
+
+    const savedOrder = await response.json();
+
     const order = {
-      id: `SE-${Math.floor(20500 + Math.random() * 400)}`,
-      date: 'Dec 16, 2026', status: 'Processing', eta: 'Dec 19 – Dec 21, 2026',
-      customer: `${f.first} ${f.last}`, email: f.email, address: `${f.street}, ${f.city} ${f.zip}`,
-      items: items.map((i) => ({ id: i.id, qty: i.qty })), total: t.total, delivery: f.delivery,
+      id: savedOrder.order_number,
+      date: savedOrder.created_at,
+      status: savedOrder.status,
+      customer: savedOrder.customer,
+      email: savedOrder.email,
+      address: `${f.street}, ${f.city} ${f.zip}`,
+      items: items.map((i) => ({
+        id: i.id,
+        qty: i.qty,
+      })),
+      total: Number(savedOrder.total),
+      delivery: f.delivery,
+      eta: 'To be confirmed',
     };
+
     placeOrder(order);
     nav('/order-confirmation');
-  };
+
+  } catch (error) {
+    console.error('Order error:', error);
+    alert(error.message);
+  }
+};
 
   if (!items.length) return (
     <div className="center"><div className="empty"><h3>Your cart is empty</h3><Link to="/shop" className="btn-dark" style={{ marginTop: 14 }}>Shop now</Link></div></div>

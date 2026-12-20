@@ -26,8 +26,11 @@ export default function Home() {
             </div>
           </div>
           <div className="img" style={{ aspectRatio: '4/3', borderRadius: 12 }}>
-          <img src={`${import.meta.env.BASE_URL}images/hero.jpeg`} alt="ShopEase Collection"/></div>
-        </div>
+           <img src={`${import.meta.env.BASE_URL}images/hero.jpeg`} 
+           alt="ShopEase Collection"
+           style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 12}}
+           /></div>
+         </div>
       </section>
 
       <section className="wrap">
@@ -60,15 +63,12 @@ export default function Home() {
               {offer && <p className="small green" style={{ marginTop: 10 }}>{offer}</p>}
             </div>
           </div>
-          <img
-          src={`${import.meta.env.BASE_URL}images/complimentary-banner.jpeg`}
-          style={{ 
-           minHeight:180,
-           height:500,
-           width:"100",
-           objectFit:"cover",
-           marginTop: 20,
-          }}/>
+          <div className="img" style={{ minHeight: 320 }} >
+            <img
+              src={`${import.meta.env.BASE_URL}images/complimentary-banner.jpeg`}
+              alt="Complimentary Express Delivery"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius:12 }}
+              /></div>
         </div>
       </section>
 
@@ -90,9 +90,9 @@ export default function Home() {
           <p className="muted" style={{ textAlign: 'center', marginTop: 0, marginBottom: 32 }}>Verified feedback from our global community.</p>
           <div className="grid3">
             {[
-              ['"Every piece arrives packaged like a gallery gift."', 'Claire Beaumont', 'Verified Buyer — Paris'],
-              ['"ShopEase makes finding cohesive home decor effortless. The ceramic vase transformed my study."', 'Daniel Takahashi', 'Verified Buyer — Seattle'],
-              ['"Fast delivery, honest materials, and customer care that actually replies with guidance."', 'Nadia Al-Mansoor', 'Verified Buyer — London'],
+              ['"Every piece arrives packaged like a gallery gift."', 'Winter Ian', 'Verified Buyer — Paris'],
+              ['"ShopEase makes finding cohesive home decor effortless. The ceramic vase transformed my study."', 'Kimchi', 'Verified Buyer — Seattle'],
+              ['"Fast delivery, honest materials, and customer care that actually replies with guidance."', 'Justin', 'Verified Buyer — London'],
             ].map(([q, n, where]) => (
               <div key={n} className="card testi">
                 <div className="stars-row">★★★★★</div>
